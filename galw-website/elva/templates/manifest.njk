@@ -15,7 +15,14 @@ excludeFromSitemap: true
 	"orientation": "{{ settings.manifest.orientation }}",
 	"scope": "{{ '/' | htmlBaseUrl(manifestDomain) }}",
 	"id": "/?v={% version %}",
-	"start_url": "{{ '/' | locale_url | htmlBaseUrl(manifestDomain) }}",
+	
+	{% set startUrl = '/' | locale_url %}
+
+	{% if page.lang == 'cy' %}
+		{% set startUrl = startUrl | replace('/cy/', '/') %}
+	{% endif %}
+
+	"start_url": "{{ startUrl | htmlBaseUrl(manifestDomain) }}",
 	"theme_color": "{{ settings.manifest.themeColor }}",
 	"background_color": "{{ settings.manifest.backgroundColor }}",
 	"display": "{{ settings.manifest.display }}",
