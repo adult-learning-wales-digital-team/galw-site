@@ -4,6 +4,7 @@ eleventyComputed:
 eleventyExcludeFromCollections: true
 excludeFromSitemap: true
 ---
+{% set manifestDomain = locales[page.lang].domain or settings.url %}
 {
 	"lang": "{{ locales[page.lang].locale or page.lang }}",
 	"dir": "{{ locales[page.lang].dir or 'ltr' }}",
@@ -12,26 +13,26 @@ excludeFromSitemap: true
 	"description": "{{ 'meta.description' | translate }}",
 	"categories": {{ settings.manifest.categories | dump | safe }},
 	"orientation": "{{ settings.manifest.orientation }}",
-	"scope": "{{ '/' | htmlBaseUrl(settings.url) }}",
+	"scope": "{{ '/' | htmlBaseUrl(manifestDomain) }}",
 	"id": "/?v={% version %}",
-	"start_url": "{{ '/' | locale_url | htmlBaseUrl(settings.url) }}",
+	"start_url": "{{ '/' | locale_url | htmlBaseUrl(manifestDomain) }}",
 	"theme_color": "{{ settings.manifest.themeColor }}",
 	"background_color": "{{ settings.manifest.backgroundColor }}",
 	"display": "{{ settings.manifest.display }}",
 	"icons": [
 		{
-			"src": "{{ '/assets/img/icon.svg' | htmlBaseUrl(settings.url) }}",
+			"src": "{{ '/assets/img/icon.svg' | htmlBaseUrl(manifestDomain) }}",
 			"type": "image/svg+xml",
 			"sizes": "any",
 			"purpose": "any maskable"
 		},
 		{
-			"src": "{{ '/assets/img/icon-192.png' | htmlBaseUrl(settings.url) }}",
+			"src": "{{ '/assets/img/icon-192.png' | htmlBaseUrl(manifestDomain) }}",
 			"type": "image/png",
 			"sizes": "192x192"
 		},
 		{
-			"src": "{{ '/assets/img/icon-512.png' | htmlBaseUrl(settings.url) }}",
+			"src": "{{ '/assets/img/icon-512.png' | htmlBaseUrl(manifestDomain) }}",
 			"type": "image/png",
 			"sizes": "512x512",
 			"purpose": "any maskable"
