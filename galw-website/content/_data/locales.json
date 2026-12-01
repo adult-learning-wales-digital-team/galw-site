@@ -4,13 +4,15 @@
         "label": "English",
         "shorthand": "EN",
         "locale": "en-gb",
-        "default": true
+        "default": true,
+        "domain": "https://www.galw.wales"
     },
     "cy": {
         "label": "Cymraeg",
         "locale": "cy-GB",
         "shorthand": "CY",
         "dir": "ltr",
-        "default": false
+        "default": false,
+        "domain": "https://www.galw.cymru"
     }
 }

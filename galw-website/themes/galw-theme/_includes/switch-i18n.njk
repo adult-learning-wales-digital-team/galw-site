@@ -23,7 +23,11 @@
 
 			{% if found %}
 				<a
-					href="{{ found.url }}"
+					{% if settings.isProduction %}
+						href="{{ locales[found.lang].domain }}{{ found.url }}"
+					{% else %}
+						href="{{ found.url }}"
+					{% endif %}
 					lang="{{ found.lang }}"
 					hreflang="{{ found.lang }}"
 					aria-label="{{ properties.shorthand }}: {{ properties.label }}"
