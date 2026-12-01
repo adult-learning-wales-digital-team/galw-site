@@ -1,10 +1,18 @@
+{% set pageDomain = locales[page.lang].domain or settings.url %}
+
+{% set publicUrl = page.url %}
+
+{% if page.lang == "cy" %}
+  {% set publicUrl = publicUrl | replace('/cy/', '/') %}
+{% endif %}
+
 <!DOCTYPE html>
 <html lang="{{ locales[page.lang].locale or page.lang }}" dir="{{ locales[page.lang].dir or 'ltr' }}" x-data :data-theme="$store.elva.theme">
     <head>
         {%- set t = ((seo.title or title) + ' ' + settings.meta.separator + ' ' + ('meta.title' | translate) if (seo.title or title) else ('meta.title' | translate)) %}
         {%- set d = (seo.description | striptags | truncate(140, false, '…')) or ('meta.description' | translate) %}
-        {%- set u = page.url | htmlBaseUrl(settings.url) %}
-        {%- set i = (thumbnail or settings.meta.opengraphDefaultImage) | htmlBaseUrl(settings.url) %}
+        {%- set u = publicUrl | htmlBaseUrl(pageDomain) %}
+        {%- set i = (thumbnail or settings.meta.opengraphDefaultImage) | htmlBaseUrl(pageDomain) %}
         {%- set ia = thumbnailDescription or ('meta.opengraphDefaultAlt' | translate) %}
         {%- set ta = tags or [] %}
 
@@ -28,15 +36,15 @@
         <meta property="og:description" content="{{ d }}">
         <meta property="og:type" content="website">
         <meta property="og:url" content="{{ u }}">
-        <meta property="og:logo" content="{{ "/assets/img/icon-192.png" | htmlBaseUrl(settings.url) | cdnify }}">
+        <meta property="og:logo" content="{{ "/assets/img/icon-192.png" | htmlBaseUrl(pageDomain) | cdnify }}">
         <meta property="og:image" content="{{ i | cdnify }}">
         <meta property="og:image:alt" content="{{ ia }}">
         <meta property="og:locale" content="{{ locales[page.lang].locale or page.lang }}">
 
         <!-- icons -->
-        <link rel="icon" href="{{ "/favicon.ico" | htmlBaseUrl(settings.url) }}" sizes="any">
-        <link rel="icon" href="{{ "/assets/img/icon.svg" | htmlBaseUrl(settings.url) }}" type="image/svg+xml">
-        <link rel="apple-touch-icon" href="{{ "/assets/img/icon-180.png" | htmlBaseUrl(settings.url) | cdnify }}">
+        <link rel="icon" href="{{ "/favicon.ico" | htmlBaseUrl(pageDomain) }}" sizes="any">
+        <link rel="icon" href="{{ "/assets/img/icon.svg" | htmlBaseUrl(pageDomain) }}" type="image/svg+xml">
+        <link rel="apple-touch-icon" href="{{ "/assets/img/icon-180.png" | htmlBaseUrl(pageDomain) | cdnify }}">
 
         <!-- styles -->
         {% css %}{% include '../css/reset.css' %}{% endcss -%}
