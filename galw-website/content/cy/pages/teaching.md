@@ -2,6 +2,8 @@
 title: Beth rydym yn ei gynnig
 date: 2026-11-26
 draft: true
+seo:
+  slug: dysgu
 # eleventyNavigation:
 #   key: teaching
 #   title: Dysgu

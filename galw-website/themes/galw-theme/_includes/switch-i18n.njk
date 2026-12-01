@@ -4,7 +4,13 @@
 	{% for lang, properties in locales | dictsort %}
 		{% if page.lang === lang %}
 			<a
-				href="{{ page.url }}"
+				{% set currentUrl = page.url %}
+
+				{% if page.lang == 'cy' and settings.isProduction %}
+				{% set currentUrl = currentUrl | replace('/cy/', '/') %}
+				{% endif %}
+
+				href="{{ locales[page.lang].domain }}{{ currentUrl }}"
 				lang="{{ page.lang }}"
 				hreflang="{{ page.lang }}"
 				aria-label="{{ properties.shorthand }}: {{ properties.label }}"
