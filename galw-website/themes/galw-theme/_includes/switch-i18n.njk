@@ -4,11 +4,7 @@
 	{% for lang, properties in locales | dictsort %}
 		{% if page.lang === lang %}
 			<a
-				{% set currentUrl = page.url %}
-
-				{% if page.lang == 'cy' and settings.isProduction %}
-				{% set currentUrl = currentUrl | replace('/cy/', '/') %}
-				{% endif %}
+				{% set currentUrl = page.url | publicurl(page.lang) %}
 
 				href="{{ locales[page.lang].domain }}{{ currentUrl }}"
 				lang="{{ page.lang }}"
@@ -29,11 +25,7 @@
 
 			{% if found %}
 				<a
-					{% set targetUrl = found.url %}
-
-					{% if found.lang == 'cy' and settings.isProduction %}
-						{% set targetUrl = targetUrl | replace('/cy/', '/') %}
-					{% endif %}
+					{% set targetUrl = found.url | publicurl(found.lang) %}
 
 					href="{{ locales[found.lang].domain }}{{ targetUrl }}"
 					lang="{{ found.lang }}"

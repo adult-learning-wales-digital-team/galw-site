@@ -16,11 +16,7 @@ excludeFromSitemap: true
 	"scope": "{{ '/' | htmlBaseUrl(manifestDomain) }}",
 	"id": "/?v={% version %}",
 	
-	{% set startUrl = '/' | locale_url %}
-
-	{% if page.lang == 'cy' %}
-		{% set startUrl = startUrl | replace('/cy/', '/') %}
-	{% endif %}
+	{% set startUrl = ('/' | locale_url) | publicurl(page.lang) %}
 
 	"start_url": "{{ startUrl | htmlBaseUrl(manifestDomain) }}",
 	"theme_color": "{{ settings.manifest.themeColor }}",

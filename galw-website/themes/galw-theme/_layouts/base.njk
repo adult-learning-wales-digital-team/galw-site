@@ -1,10 +1,6 @@
 {% set pageDomain = locales[page.lang].domain or settings.url %}
 
-{% set publicUrl = page.url %}
-
-{% if page.lang == "cy" %}
-  {% set publicUrl = publicUrl | replace('/cy/', '/') %}
-{% endif %}
+{% set publicUrl = page.url | publicurl(page.lang) %}
 
 <!DOCTYPE html>
 <html lang="{{ locales[page.lang].locale or page.lang }}" dir="{{ locales[page.lang].dir or 'ltr' }}" x-data :data-theme="$store.elva.theme">
@@ -28,7 +24,7 @@
         <!-- canonical / alternates -->
         <link rel="canonical" href="{{ u }}">
         <link rel="alternate" hreflang="{{ page.lang }}" href="{{ u }}">
-        {% for link in page.url | locale_links %}<link rel="alternate" hreflang="{{ link.lang }}" href="{{ locales[link.lang].domain }}{{ link.url }}">{% endfor %}
+        {% for link in page.url | locale_links %}<link rel="alternate" hreflang="{{ link.lang }}" href="{{ locales[link.lang].domain }}{{ link.url | publicurl(link.lang) }}">{% endfor %}
 
         <!-- open graph -->
         <meta property="og:site_name" content="{{ 'meta.title' | translate }}">
@@ -70,7 +66,8 @@
 
         <!-- everything else -->
         <meta name="generator" content="{{ eleventy.generator }}">
-        <link rel="manifest" href="{{ "/site.webmanifest" | locale_url | htmlBaseUrl(settings.url) }}">
+        {% set manifestUrl = ("/site.webmanifest" | locale_url) | publicurl(page.lang) %}
+        <link rel="manifest" href="{{ manifestUrl | htmlBaseUrl(pageDomain) }}">
         <meta name="color-scheme" content="light dark">
         <meta name="theme-color" media="(prefers-color-scheme: light)" content="{{ settings.themeColorLight }}">
         <meta name="theme-color" media="(prefers-color-scheme: dark)" content="{{ settings.themeColorDark }}">
