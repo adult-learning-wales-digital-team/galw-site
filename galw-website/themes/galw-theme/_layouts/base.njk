@@ -66,8 +66,7 @@
 
         <!-- everything else -->
         <meta name="generator" content="{{ eleventy.generator }}">
-        {% set manifestUrl = ("/site.webmanifest" | locale_url) | publicurl(page.lang) %}
-        <link rel="manifest" href="{{ manifestUrl | htmlBaseUrl(pageDomain) }}">
+        <link rel="manifest" href="{{ "/site.webmanifest" | locale_url | htmlBaseUrl(settings.url) }}">
         <meta name="color-scheme" content="light dark">
         <meta name="theme-color" media="(prefers-color-scheme: light)" content="{{ settings.themeColorLight }}">
         <meta name="theme-color" media="(prefers-color-scheme: dark)" content="{{ settings.themeColorDark }}">
