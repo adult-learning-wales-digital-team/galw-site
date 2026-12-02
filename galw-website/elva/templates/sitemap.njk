@@ -13,6 +13,10 @@ eleventyExcludeFromCollections: true
 	{%- set sitemapDomain = locales[page.lang].domain or settings.url %}
 	{%- set publicPageUrl = page.url | publicurl(page.lang) %}
 	{%- set absoluteUrl %}{{ sitemapDomain }}{{ publicPageUrl }}{% endset %}
+	<!-- item-lang={{ page.lang }} -->
+	<!-- item-url={{ page.url }} -->
+	<!-- item-data-lang={{ page.data.lang }} -->
+	<!-- item-data-item-lang={{ page.data.page.lang }} -->
 	<url>
 		<loc>{{ absoluteUrl }}</loc>
 		{%- if page.url === '/' %}
