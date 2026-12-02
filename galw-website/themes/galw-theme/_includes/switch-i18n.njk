@@ -6,7 +6,13 @@
 			<a
 				{% set currentUrl = page.url | publicurl(page.lang) %}
 
-				href="{{ locales[page.lang].domain }}{{ currentUrl }}"
+				{% if settings.isProduction %}
+					{% set currentDomain = locales[page.lang].domain %}
+				{% else %}
+				  	{% set currentDomain = '' %}
+				{% endif %}
+
+				href="{{ currentDomain }}{{ currentUrl }}"
 				lang="{{ page.lang }}"
 				hreflang="{{ page.lang }}"
 				aria-label="{{ properties.shorthand }}: {{ properties.label }}"
@@ -27,7 +33,13 @@
 				<a
 					{% set targetUrl = found.url | publicurl(found.lang) %}
 
-					href="{{ locales[found.lang].domain }}{{ targetUrl }}"
+					{% if settings.isProduction %}
+						{% set targetDomain = locales[found.lang].domain %}
+					{% else %}
+						{% set targetDomain = '' %}
+					{% endif %}
+
+					href="{{ targetDomain }}{{ targetUrl }}"
 					lang="{{ found.lang }}"
 					hreflang="{{ found.lang }}"
 					aria-label="{{ properties.shorthand }}: {{ properties.label }}"

@@ -4,6 +4,8 @@ eleventyComputed:
 eleventyExcludeFromCollections: true
 ---
 <?xml version="1.0" encoding="utf-8"?>
+<!-- {{ page.lang }} -->
+<!-- domain={{ locales[page.lang].domain }} -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 {%- set filteredPages = collections.all | languagefilter(page.lang) %}
 {%- for page in filteredPages %}
