@@ -8,25 +8,25 @@ eleventyExcludeFromCollections: true
 <!-- domain={{ locales[page.lang].domain }} -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 {%- set filteredPages = collections.all | languagefilter(page.lang) %}
-{%- for page in filteredPages %}
-	{%- if not page.data.seo.excludeFromSitemap %}
-	{%- set sitemapDomain = locales[page.lang].domain or settings.url %}
-	{%- set publicPageUrl = page.url | publicurl(page.lang) %}
-	{%- set absoluteUrl %}{{ sitemapDomain }}{{ publicPageUrl }}{% endset %}
-	<!-- item-lang={{ page.lang }} -->
-	<!-- item-url={{ page.url }} -->
-	<!-- item-data-lang={{ page.data.lang }} -->
-	<!-- public-url={{ page.url | publicurl(page.data.lang) }} -->
-	<!-- item-data-item-lang={{ page.data.page.lang }} -->
+{%- for entry in filteredPages %}
+	{%- if not entry.data.seo.excludeFromSitemap %}
+	{%- set sitemapDomain = locales[entry.lang].domain or settings.url %}
+	{%- set publicPageUrl = entry.url | publicurl(entry.data.lang) %}
+
+	<!-- item-lang={{ entry.lang }} -->
+	<!-- item-url={{ entry.url }} -->
+	<!-- item-data-lang={{ entry.data.lang }} -->
+	<!-- public-url={{ entry.url | publicurl(entry.data.lang) }} -->
+	<!-- item-data-item-lang={{ entry.data.page.lang }} -->
 	<url>
-		<loc>{{ absoluteUrl }}</loc>
-		{%- if page.url === '/' %}
+		<loc>{{ sitemapDomain }}{{ publicPageUrl }}</loc>
+		{%- if entry.url === '/' %}
 		<lastmod>{{ filteredPages | getNewestCollectionItemDate | dateToRfc3339 }}</lastmod>
 		{%- else %}
-		<lastmod>{{ page.date | dateToRfc3339 }}</lastmod>
+		<lastmod>{{ entry.date | dateToRfc3339 }}</lastmod>
 		{%- endif %}
-		<changefreq>{{ page.data.seo.changeFrequency or settings.seo.defaultChangeFrequency }}</changefreq>
-		<priority>{{ page.data.seo.sitemapPriority or settings.seo.defaultPriority }}</priority>
+		<changefreq>{{ entry.data.seo.changeFrequency or settings.seo.defaultChangeFrequency }}</changefreq>
+		<priority>{{ entry.data.seo.sitemapPriority or settings.seo.defaultPriority }}</priority>
 	</url>
 	{%- endif %}
 {%- endfor %}
