@@ -10,8 +10,9 @@ eleventyExcludeFromCollections: true
 {%- set filteredPages = collections.all | languagefilter(page.lang) %}
 {%- for entry in filteredPages %}
 	{%- if not entry.data.seo.excludeFromSitemap %}
-	{%- set sitemapDomain = locales[entry.lang].domain or settings.url %}
-	{%- set publicPageUrl = entry.url | publicurl(entry.data.lang) %}
+	{%- set itemLang = entry.data.lang %}
+	{%- set sitemapDomain = locales[itemLang].domain or settings.url %}
+	{%- set publicPageUrl = entry.url | publicurl(itemLang) %}
 
 	<!-- item-lang={{ entry.lang }} -->
 	<!-- item-url={{ entry.url }} -->
