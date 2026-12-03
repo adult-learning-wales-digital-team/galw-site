@@ -1,4 +1,8 @@
-{% set pageDomain = locales[page.lang].domain or settings.url %}
+{% if settings.isProduction %}
+  {% set pageDomain = locales[page.lang].domain or settings.url %}
+{% else %}
+  {% set pageDomain = settings.url %}
+{% endif %}
 
 {% set publicUrl = page.url | publicurl(page.lang) %}
 
@@ -24,7 +28,14 @@
         <!-- canonical / alternates -->
         <link rel="canonical" href="{{ u }}">
         <link rel="alternate" hreflang="{{ page.lang }}" href="{{ u }}">
-        {% for link in page.url | locale_links %}<link rel="alternate" hreflang="{{ link.lang }}" href="{{ locales[link.lang].domain }}{{ link.url | publicurl(link.lang) }}">{% endfor %}
+        {% for link in page.url | locale_links %}<link rel="alternate" hreflang="{{ link.lang }}" 
+        {% if settings.isProduction %}
+            {% set altDomain = locales[link.lang].domain %}
+        {% else %}
+            {% set altDomain = '' %}
+        {% endif %}
+        href="{{ altDomain }}{{ link.url | publicurl(link.lang) }}">
+        {% endfor %}
 
         <!-- open graph -->
         <meta property="og:site_name" content="{{ 'meta.title' | translate }}">
@@ -55,11 +66,11 @@
         {%- for collectionName, config in types %}
         {%- if config.feed %}
         {%- set feedSlug = 'feed' if collectionName == 'posts' else collectionName %}
-        <link rel="alternate" href="{{ ('/feed/' + feedSlug + '.xml') | locale_url | htmlBaseUrl(settings.url) }}" type="application/atom+xml" title="{{ config.label }} {{ settings.meta.separator }} {{ 'meta.rssTitle' | translate }} {{ settings.meta.separator }} {{ 'meta.title' | translate }}">
-        <link rel="alternate" href="{{ ('/feed/' + feedSlug + '.json') | locale_url | htmlBaseUrl(settings.url) }}" type="application/json" title="{{ config.label }} {{ settings.meta.separator }} {{ 'meta.jsonTitle' | translate }} {{ settings.meta.separator }} {{ 'meta.title' | translate }}">
+        <link rel="alternate" href="{{ ('/feed/' + feedSlug + '.xml') | locale_url | htmlBaseUrl(pageDomain) }}" type="application/atom+xml" title="{{ config.label }} {{ settings.meta.separator }} {{ 'meta.rssTitle' | translate }} {{ settings.meta.separator }} {{ 'meta.title' | translate }}">
+        <link rel="alternate" href="{{ ('/feed/' + feedSlug + '.json') | locale_url | htmlBaseUrl(pageDomain) }}" type="application/json" title="{{ config.label }} {{ settings.meta.separator }} {{ 'meta.jsonTitle' | translate }} {{ settings.meta.separator }} {{ 'meta.title' | translate }}">
         {%- endif %}
         {%- endfor %}
-        {% if blogroll | length %}<link rel="blogroll"  href="{{ "/feed/blogroll.xml" | locale_url | htmlBaseUrl(settings.url) }}" type="text/xml" title="{{ 'meta.blogrollTitle' | translate }} {{ settings.meta.separator }} {{ 'meta.title' | translate }}">{% endif %}
+        {% if blogroll | length %}<link rel="blogroll"  href="{{ "/feed/blogroll.xml" | locale_url | htmlBaseUrl(pageDomain) }}" type="text/xml" title="{{ 'meta.blogrollTitle' | translate }} {{ settings.meta.separator }} {{ 'meta.title' | translate }}">{% endif %}
 
         <!-- preload / prefetch -->
         {% if (settings.isProduction or settings.isStaging) and settings.cdn %}<link rel="dns-prefetch" href="https://i0.wp.com/">{% endif %}

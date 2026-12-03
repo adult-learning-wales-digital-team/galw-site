@@ -1,7 +1,9 @@
 ---
 title: Cysylltu
 date: 2026-11-26
-draft: tru
+draft: true
+seo:
+  slug: cysylltu
 # eleventyNavigation:
 #   key: contact
 #   title: Cysylltu
