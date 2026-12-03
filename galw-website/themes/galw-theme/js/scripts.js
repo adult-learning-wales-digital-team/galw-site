@@ -2,11 +2,13 @@ document.addEventListener('alpine:init', () => {
 	Alpine.store('elva', {
 		init() {
 			this.theme =
-				localStorage.getItem('theme') === null
-					? window.matchMedia('(prefers-color-scheme: dark)').matches
-						? 'dark'
-						: 'light'
-					: localStorage.getItem('theme');
+				// localStorage.getItem('theme') === null
+				// 	? window.matchMedia('(prefers-color-scheme: dark)').matches
+				// 		? 'dark'
+				// 		: 'light'
+				// 	: localStorage.getItem('theme');
+				document.documentElement.dataset.theme = 'light';
+
 
 			document.querySelectorAll('[loading="lazy"]').forEach((element) => {
 				const animateIn = () => {
